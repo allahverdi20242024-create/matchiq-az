@@ -164,10 +164,11 @@ export default async function SeasonForecast({ searchParams }: { searchParams: P
           </table>
         </div>
         <p className={styles.meta}>{en ? "Tiebreakers are approximated." : "Bərabər xal qaydaları təqribi tətbiq olunur."}{code === "CL" && (en ? " Tied knockout scores are resolved randomly." : "Pley-offda bərabər hesabın qalibi təsadüfi seçilir.")}</p>
-        <p className={styles.meta}>{data.source} · {fixtureDateTime(intlLocale).format(new Date(data.fetched_at))}
-          {!!data.external_elo_teams && <> · <a href="https://sporteden.com/rankings/elo/football/download">Sport Eden Elo</a> (CC BY 4.0)</>}
-          {data.schedule_sources?.map((url, index) => <span key={url}> · <a href={url}>LALIGA{data.schedule_sources!.length > 1 ? " " + (index + 1) : ""}</a></span>)}
-        </p>
+        <ul className={styles.sources}>
+          <li>{data.source} · <time dateTime={data.fetched_at}>{fixtureDateTime(intlLocale).format(new Date(data.fetched_at))}</time></li>
+          {!!data.external_elo_teams && <li><a href="https://sporteden.com/rankings/elo/football/download">Sport Eden Elo</a> (CC BY 4.0)</li>}
+          {data.schedule_sources?.map((url, index) => <li key={url}><a href={url}>LALIGA{(data.schedule_sources?.length ?? 0) > 1 ? " " + (index + 1) : ""}</a></li>)}
+        </ul>
       </section>
     </> : data?.status === "syncing" || (!forecast && validTrials === undefined) ?
       <LiveRefresh key={code + ":" + validTrials}

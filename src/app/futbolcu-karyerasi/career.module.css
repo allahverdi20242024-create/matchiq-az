@@ -1,10 +1,12 @@
+/* Hallmark · Sport · editorial · redesign: full · scope: app */
+/* Critique: Treat the career clues as a compact timeline of results. */
 .game { max-width: 54rem; margin-block: 1.25rem; display: grid; gap: 1rem; }
 .top, .actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
 .top { justify-content: space-between; }
-.top span, .clubs small { color: var(--muted); }
+.top span, .clubs small { color: var(--muted); font-family: var(--match-sheet-numerals); }
 .clubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
-.clubs li { display: grid; gap: .35rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .65rem; }
-.actions select, .actions button:not(:global(.primary)), .options button { border: 1px solid var(--line); border-radius: .55rem; padding: .55rem .75rem; background: var(--panel); color: inherit; }
+.clubs li { display: grid; gap: .35rem; padding: .65rem .8rem; border-top: 1px solid var(--line); background: var(--side); }
+.actions select, .actions button:not(:global(.primary)), .options button { border: 1px solid var(--line); border-radius: var(--match-sheet-radius); min-height: 44px; padding: .55rem .75rem; background: var(--panel); color: inherit; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
 .options button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 3rem; text-align: left; font-weight: 600; }
 .options button > svg { flex: none; }
@@ -16,10 +18,10 @@
 .options button[data-result="wrong"] > svg { color: var(--warning); }
 .progress { width: 100%; height: .35rem; accent-color: var(--green); }
 .actions button { display: inline-flex; align-items: center; gap: .4rem; }
-.actions button:disabled { opacity: .45; }
+.actions button:disabled { background: var(--side); color: var(--muted); cursor: default; }
 .feedback:empty { display: none; }
 .feedback p, .score { display: flex; align-items: center; gap: .35rem; }
 .flag { width: 1.5rem; height: 1rem; flex: none; background-image: url("/career-flags.webp"); background-size: 800% 400%; background-repeat: no-repeat; }
-.archiveCrest { width: 1.5rem; height: 1.5rem; flex: none; border-radius: .25rem; background: #eff3f5 url("/career-archive-crests.webp") no-repeat; background-size: 600% 500%; }
+.archiveCrest { width: 1.5rem; height: 1.5rem; flex: none; border-radius: .25rem; background: var(--panel) url("/career-archive-crests.webp") no-repeat; background-size: 600% 500%; }
 .artCredit { color: var(--muted); font-size: .8rem; }
 .reveal { display: grid; gap: .5rem; }
