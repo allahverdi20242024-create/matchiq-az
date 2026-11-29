@@ -59,7 +59,7 @@ export async function Calendar({ period, date, league }: {
   })).filter((group) => group.matches.length > 0);
 
   return <>
-    <div className="heading calendar-heading">
+    <div className={`heading calendar-heading ${styles.heading}`}>
       <h1>{period ? t[titles[period]] : t.fixtureSchedule}</h1>
       <Form action="/oyunlar" className={`calendar-filter ${styles.filters}`} key={selected + ":" + selectedLeague}>
         <label htmlFor="fixture-date">{t.fixtureDate}</label>
@@ -91,7 +91,7 @@ export async function Calendar({ period, date, league }: {
 
     </section> : <div className={styles.groups}>
       {groups.map((group) => {
-        return <section className={`panel ${styles.group}`} key={group.competition}>
+        return <section className={styles.group} key={group.competition}>
           <div className={styles.league}>
             <h2><LeagueLabel code={group.competition} /></h2>
             {group.stale && <small>{t.staleData}</small>}

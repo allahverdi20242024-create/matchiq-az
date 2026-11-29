@@ -2,6 +2,14 @@
 
 :root {
   color-scheme: dark;
+  --match-sheet-numerals: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --match-sheet-radius: 4px;
+  --match-form-win-bg: #24563d;
+  --match-form-win-ink: #a0f7c6;
+  --match-form-draw-bg: #614b27;
+  --match-form-draw-ink: #ffe1a2;
+  --match-form-loss-bg: #662a38;
+  --match-form-loss-ink: #ffc2cc;
   --bg: #0c111b;
   --side: #101722;
   --panel: #151e2b;

@@ -1,11 +1,13 @@
-.title { margin-bottom: 14px; }
+/* Hallmark · Sport · editorial · redesign: full · scope: app */
+/* Critique: A fixture sheet with aligned kickoffs and a quieter featured match. */
+.title { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; overflow-wrap: break-word; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }
 .board { display: grid; gap: 14px; align-items: start; }
 .board[data-has-list="true"] { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .feature, .schedule {
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border-block: 1px solid var(--line);
+  border-block-start: 2px solid var(--ink);
   background: var(--panel);
 }
 .feature {
@@ -14,6 +16,7 @@
   min-height: 245px;
   gap: 14px;
   padding: clamp(14px, 2vw, 20px);
+  border-block-start-color: var(--green);
 }
 .meta, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; }
 .meta { justify-content: space-between; font-size: .85rem; color: var(--muted); }
@@ -26,20 +29,20 @@
 }
 .team { display: grid; justify-items: center; gap: 7px; overflow-wrap: anywhere; line-height: 1.25; }
 .kickoff { display: grid; align-self: center; color: var(--muted); max-width: 110px; }
-.kickoff time { color: inherit; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.kickoff time { color: var(--ink); font-family: var(--match-sheet-numerals); font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 750; font-variant-numeric: tabular-nums; }
 .kickoff small { font-size: .75rem; }
 .actions { justify-content: center; border-top: 1px solid var(--line); padding-top: 12px; }
-.scheduleHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.scheduleHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 9px 14px; min-height: 44px; background: var(--side); border-bottom: 1px solid var(--line); }
 .scheduleHeader h2 { margin: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .matchList { margin: 0; padding: 0; list-style: none; }
 .matchList li + li { border-top: 1px solid var(--line); }
-.matchRow { display: grid; grid-template-columns: minmax(44px, 4.4rem) minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 64px; padding: 8px 13px; }
+.matchRow { display: grid; grid-template-columns: minmax(44px, 4.4rem) minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 60px; padding: 7px 13px; }
 .matchRow > .rowLeague { display: none; }
 .matchRow:focus-visible { outline-offset: -3px; }
 .matchRow:hover, .quickLink:hover { background: var(--accent-bg); }
 .matchNames { min-width: 0; display: grid; gap: 3px; font-size: .84rem; font-weight: 700; }
 .rowTime { display: grid; gap: 2px; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.rowTime time { color: var(--ink); font-size: .86rem; font-weight: 700; }
+.rowTime time { color: var(--ink); font-family: var(--match-sheet-numerals); font-size: .88rem; font-weight: 650; }
 .rowChevron { color: var(--muted); }
 .schedule { container-type: inline-size; }
 @container (min-width: 540px) {
@@ -48,7 +51,7 @@
 }
 .allLink { color: var(--accent-link); font-size: .875rem; font-weight: 650; }
 .allLink:hover { text-decoration: underline; }
-.quickLinks { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 12px; }
+.quickLinks { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 12px; border-bottom: 1px solid var(--line); }
 .quickLink { display: flex; align-items: center; min-height: 44px; gap: 8px; padding-inline: 8px; border-radius: 6px; color: var(--muted); font-size: .85rem; }
 @media (max-width: 1000px) {
   .board[data-has-list="true"] { grid-template-columns: minmax(0, 1fr); }
@@ -72,11 +75,11 @@
   font-size: .875rem;
   font-weight: 650;
 }
-.dateShortcuts a:hover,
-.dateShortcuts a[aria-current="date"] {
+.dateShortcuts a:hover {
   border-color: var(--green);
   color: var(--accent-link);
 }
+.dateShortcuts a[aria-current="date"] { border-color: var(--green); background: var(--green); color: var(--button-ink); }
 .dateArrow, .dateSubmit {
   display: grid;
   place-items: center;
@@ -84,7 +87,7 @@
   min-height: 44px;
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--match-sheet-radius);
   background: var(--panel);
 }
 .dateSubmit { padding-inline: 8px; font-size: .85rem; font-weight: 650; }
@@ -107,9 +110,9 @@
 .formTeam[open] summary > svg { transform: rotate(180deg); }
 .formResults { display: flex; flex-wrap: wrap; gap: 3px; }
 .formResults > span { display: grid; place-items: center; min-width: 17px; height: 17px; border-radius: 4px; font-size: .65rem; font-weight: 800; }
-.formResults [data-result="win"] { background: #24563d; color: #a0f7c6; }
-.formResults [data-result="draw"] { background: #614b27; color: #ffe1a2; }
-.formResults [data-result="loss"] { background: #662a38; color: #ffc2cc; }
+.formResults [data-result="win"] { background: var(--match-form-win-bg); color: var(--match-form-win-ink); }
+.formResults [data-result="draw"] { background: var(--match-form-draw-bg); color: var(--match-form-draw-ink); }
+.formResults [data-result="loss"] { background: var(--match-form-loss-bg); color: var(--match-form-loss-ink); }
 .formTeam dl { padding-inline: 8px; border-top: 1px solid var(--line); }
 .formTeam dt { font-size: .75rem; min-width: 0; }
 .formTeam dd { font-size: .75rem; }
