@@ -1,5 +1,7 @@
 # Layihənin vəziyyəti
 
+- Çempionluq sınağı (`python -m research.title_backtest`, `backend` qovluğunda). Hər tarixdə 10 000 eyni toxumlu simulyasiya, əvvəlki nəticələr və tarixdən əvvəlki Sport Eden Elo. Uğurla müqayisə edilən 12 daxili liqa kəsiyinin 11-də Elo yekun liderin ehtimalını artırdı. 2024/25 Çempionlar Liqasında PSG ehtimalı 1 noyabrda 0,18%-dən 0,16%-ə, 1 yanvarda 0,40%-dən 0,34%-ə endi (32/36 xarici reytinq). Tamamlanmamış nəticə arxivləri və kifayət qədər uyğun Elo olmayan kəsiklər ötürüldü.
+
 - Canlı Monte Karlo və cari mövsüm proqnozları uyğun klub cütləri üçün tarixli Sport Eden Elo ay sonu reytinqlərindən istifadə edir. Mənbə və lisenziya səhifələrdə göstərilir. Reytinq çatışmadıqda MatchIQ Elo tətbiq olunur. Tarixi qiymətləndirmə və arxiv modelinin versiyası ayrıca qalır.
 
 ## Xarici Elo sınağı — 28 noyabr 2026

@@ -92,7 +92,8 @@ function Bracket({ forecast, en }: { forecast: Forecast; en: boolean }) {
   return <section className={styles.bracket} aria-labelledby="bracket-title">
     <h2 id="bracket-title">{en ? "Champions League bracket" : "Çempionlar Liqasının turnir ağacı"}</h2>
     <p>{en ? "Simulated aggregate scores" : "Simulyasiya üzrə ümumi hesab"}</p>
-    <div className={styles.scroll} tabIndex={0} role="region" aria-label={en ? "Knockout bracket" : "Pley-off ağacı"}>
+    <p className={styles.scrollHint} id="bracket-scroll-hint">{en ? "Swipe to see the remaining rounds." : "Digər mərhələlər üçün yana sürüşdür."}</p>
+    <div className={styles.scroll} tabIndex={0} role="region" aria-describedby="bracket-scroll-hint" aria-label={en ? "Knockout bracket" : "Pley-off ağacı"}>
       <div className={styles.tree}>
         <div className={styles.side}>{[0, 1, 2].map(round => stage(round))}</div>
         <div className={styles.final}>
@@ -151,9 +152,9 @@ export default async function SeasonForecast({ searchParams }: { searchParams: P
       </p>}
       {code === "CL" && data.bracket[3]?.[0]?.teams && <Bracket forecast={data} en={en} />}
       <section className="panel detail">
-        <h2>{en ? "Title chances" : "Çempionluq ehtimalları"}</h2>
+        <h2 id="title-chances">{en ? "Title chances" : "Çempionluq ehtimalları"}</h2>
         <p className={styles.meta}>{data.season}/{data.season + 1} · {decimal.format(data.trials)} {en ? "simulations" : "simulyasiya"} · {data.remaining} {code === "CL" ? (en ? "league-phase fixtures left" : "qalan liqa mərhələsi oyunu") : (en ? "fixtures left" : "qalan oyun")}</p>
-        <div className={styles.scroll}>
+        <div className={styles.scroll} tabIndex={0} role="region" aria-labelledby="title-chances">
           <table className={styles.table}>
             <thead><tr><th scope="col">{en ? "Club" : "Komanda"}</th><th scope="col">{en ? "Champion" : "Çempionluq"}</th><th scope="col">{en ? "Avg. points" : "Orta xal"}</th><th scope="col">{en ? "Avg. position" : "Orta mövqe"}</th></tr></thead>
             <tbody>{data.teams.map(row => <tr key={row.team.id}>

@@ -1,12 +1,17 @@
 /* Hallmark · Sport · editorial · redesign: full · scope: app */
 /* Critique: Keep the navy bracket and align season probabilities like standings. */
-.page { display: grid; gap: 1.25rem; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .leagues, .controls { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .leagues a, .controls select, .controls input { background: var(--panel); border: 1px solid var(--line); border-radius: var(--match-sheet-radius); min-height: 44px; padding: .45rem .75rem; }
 .controls input { width: 8rem; }
 .leagues a[aria-current] { background: var(--accent-bg); border-color: var(--accent-border); }
 .controls select { color: inherit; background: var(--panel, Canvas); }
-.scroll { overflow-x: auto; }
+.scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+.scrollHint { display: none; }
+@media (max-width: 760px) {
+  .bracket .scrollHint { display: block; margin-block: 0 .65rem; font-size: .8rem; }
+  .table .chance { grid-template-columns: minmax(3.5rem, auto); }
+}
 .meta { margin-block: .65rem; font-size: .85rem; }
 .sources { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-block-start: .65rem; color: var(--muted); font-size: .85rem; }
 .table { width: 100%; min-width: 29rem; font-variant-numeric: tabular-nums; text-align: right; border-collapse: collapse; }

@@ -74,7 +74,7 @@ def knockout(order, matrix, rng):
     return final[0][-1], [ordered_16, quarters, semis, final]
 
 
-def forecast(serialized: str, day: int, as_of: datetime, trials: int, seed: int, external_elo=()):
+def forecast(serialized: str, day: int, as_of: datetime, trials: int, seed: int, external_elo=(), *, use_elo=True):
     snapshot = Snapshot.model_validate_json(serialized)
     code = snapshot.competition
     european = code == "CL"
@@ -125,7 +125,7 @@ def forecast(serialized: str, day: int, as_of: datetime, trials: int, seed: int,
     try:
         ratings = {team_id: rating for team_id, rating in external_elo if team_id in index}
         rates = rate_estimator(history, minimum_matches=count // 2, minimum_team_results=0,
-                               external_elo=ratings) if remaining or european else None
+                               external_elo=ratings, use_elo=use_elo) if remaining or european else None
         for match in history:
             home, away = index[match.home.id], index[match.away.id]
             scored, allowed = match.score
