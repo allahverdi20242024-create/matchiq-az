@@ -57,6 +57,8 @@ def test_complete_season_and_bracket(season):
     assert forecast == forecast_at(season, 0, season.fetched_at)
     assert forecast_at(season, 1, season.fetched_at)["status"] == "ok"
     if season.competition == "CL":
+        assert sum(row["finalist"] for row in forecast["teams"]) == pytest.approx(2)
+        assert all(0 <= row["champion"] <= row["finalist"] <= 1 for row in forecast["teams"])
         assert list(map(len, forecast["bracket"])) == [8, 4, 2, 1]
         for previous, following in zip(forecast["bracket"], forecast["bracket"][1:]):
             for tie, (a, b) in zip(following, zip(previous[::2], previous[1::2])):
@@ -68,6 +70,8 @@ def test_complete_season_and_bracket(season):
                 assert min(a, b) >= 0
                 if a != b:
                     assert tie["winner_id"] == tie["teams"][int(b > a)].id
+    else:
+        assert all("finalist" not in row for row in forecast["teams"])
 
 
 def test_requested_trial_count_changes_probability_resolution(season):

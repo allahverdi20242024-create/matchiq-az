@@ -194,6 +194,11 @@ def forecast(serialized: str, day: int, as_of: datetime, trials: int, seed: int,
     rankings = rank_totals / trials
     rows = [{"team": teams[ids[i]], "champion": float(probabilities[i]), "position": float(rankings[i]),
              "points": float(points[i].mean())} for i in range(count)]
+    if european:
+        home_finalist, away_finalist, *_ = stages[-1][0]
+        finalists = (np.bincount(home_finalist, minlength=count) + np.bincount(away_finalist, minlength=count)) / trials
+        for i, row in enumerate(rows):
+            row["finalist"] = float(finalists[i])
     rows.sort(key=lambda row: (-row["champion"], row["position"]))
     bracket = [
         [{"teams": [teams[ids[a[0]]], teams[ids[b[0]]]], "score": [int(ga[0]), int(gb[0])],

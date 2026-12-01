@@ -20,7 +20,7 @@ type Forecast = {
   trials: number;
   remaining: number;
   external_elo_teams?: number;
-  teams: { team: Team; champion: number; position: number; points: number }[];
+  teams: { team: Team; champion: number; position: number; points: number; finalist?: number }[];
   bracket: Tie[][];
   scenario_champion: Team;
 };
@@ -120,6 +120,8 @@ export default async function SeasonForecast({ searchParams }: { searchParams: P
   const percent = new Intl.NumberFormat(intlLocale, { style: "percent", maximumFractionDigits: 2 });
   const decimal = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 1 });
   const stale = isStaleForecast(data);
+  const showFinalist = data?.status === "ok" && code === "CL" &&
+    data.teams.some(row => typeof row.finalist === "number");
   const error = forecast === "rate_limited" ? t.simulationRateLimited : data?.status === "results_unavailable"
     ? (en ? "More completed matches are needed." : "Proqnoz üçün daha çox tamamlanmış oyun lazımdır.")
     : data?.status === "draw_available"
@@ -156,10 +158,11 @@ export default async function SeasonForecast({ searchParams }: { searchParams: P
         <p className={styles.meta}>{data.season}/{data.season + 1} · {decimal.format(data.trials)} {en ? "simulations" : "simulyasiya"} · {data.remaining} {code === "CL" ? (en ? "league-phase fixtures left" : "qalan liqa mərhələsi oyunu") : (en ? "fixtures left" : "qalan oyun")}</p>
         <div className={styles.scroll} tabIndex={0} role="region" aria-labelledby="title-chances">
           <table className={styles.table}>
-            <thead><tr><th scope="col">{en ? "Club" : "Komanda"}</th><th scope="col">{en ? "Champion" : "Çempionluq"}</th><th scope="col">{en ? "Avg. points" : "Orta xal"}</th><th scope="col">{en ? "Avg. position" : "Orta mövqe"}</th></tr></thead>
+            <thead><tr><th scope="col">{en ? "Club" : "Komanda"}</th><th scope="col">{en ? "Champion" : "Çempionluq"}</th>{showFinalist && <th scope="col">{en ? "Reach final" : "Finala çıxmaq"}</th>}<th scope="col">{en ? "Avg. points" : "Orta xal"}</th><th scope="col">{en ? "Avg. position" : "Orta mövqe"}</th></tr></thead>
             <tbody>{data.teams.map(row => <tr key={row.team.id}>
               <th scope="row"><ClubLabel name={row.team.name} /></th>
               <td><div className={styles.chance}><b>{percent.format(row.champion)}</b><progress value={row.champion} max={1} aria-label={en ? "Title chance" : "Çempionluq ehtimalı"} /></div></td>
+              {showFinalist && <td>{row.finalist === undefined ? "—" : percent.format(row.finalist)}</td>}
               <td>{decimal.format(row.points)}</td><td>{decimal.format(row.position)}</td>
             </tr>)}</tbody>
           </table>

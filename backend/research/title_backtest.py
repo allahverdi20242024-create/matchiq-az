@@ -1,4 +1,4 @@
-"""Replay domestic title races and the 2024/25 Champions League with/without Elo."""
+"""Replay domestic title races and Champions League title races with/without Elo."""
 import asyncio
 import re
 from collections import Counter
@@ -11,7 +11,8 @@ from matchiq.season import forecast
 from matchiq.sport_eden import HISTORY_URL, map_clubs, ratings_before, read_history
 
 LEAGUES = {"PL": "en.1", "PD": "es.1", "SA": "it.1", "BL1": "de.1", "FL1": "fr.1"}
-TRIALS = 10_000
+TRIALS = 100_000
+CL_TEXT_URL = "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt"
 
 
 class Archive:
@@ -24,6 +25,58 @@ class Archive:
         return response.json()
 
 
+class LeaguePhase:
+    def __init__(self, matches):
+        self.matches = matches
+
+    async def get(self, _url):
+        return {"matches": self.matches}
+
+
+def text_league_results(content, season):
+    matches = []
+    stage = ""
+    match_date = None
+    for line in content.splitlines():
+        if line.startswith("▪"):
+            stage = line.removeprefix("▪").strip()
+            if stage.startswith(("Playoff", "Final")):
+                break
+        if not stage.startswith("League, Matchday "):
+            continue
+        day = re.fullmatch(r"\s*[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2})(?: \d{4})?\s*", line)
+        if day:
+            month = datetime.strptime(day[1], "%b").month
+            match_date = date(season + (month < 7), month, int(day[2]))
+        game = re.match(r"^\s*(?:\d{2}:\d{2}\s+)?(.+?) \([A-Z]{3}\)\s+v\s+(.+?) \([A-Z]{3}\)\s+(\d+)-(\d+)", line)
+        if game and match_date:
+            matches.append({"date": match_date.isoformat(), "round": stage, "team1": game[1],
+                            "team2": game[2], "score": {"ft": [int(game[3]), int(game[4])]}})
+    return matches
+
+
+async def compare_champions_league(client, archive, identities, histories):
+    first = await archive.get("https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/uefa.cl.json")
+    second = await client.get(CL_TEXT_URL)
+    second.raise_for_status()
+    seasons = [
+        (2024, [row for row in first["matches"] if row["round"].startswith("League,")]),
+        (2025, text_league_results(second.text, 2025)),
+    ]
+    for year, results in seasons:
+        snapshot = await OpenFootball(LeaguePhase(results)).fetch(Competition("CL", "uefa.cl"), year)
+        assert len(snapshot.matches) == 144 and all(match.score is not None for match in snapshot.matches)
+        snapshot = snapshot.model_copy(update={"matches": [
+            match.model_copy(update={"stage": "LEAGUE_STAGE"}) for match in snapshot.matches
+        ]})
+        # UEFA records Paris Saint-Germain as the champion of both seasons.
+        winner_id, = {team.id for match in snapshot.matches for team in (match.home, match.away)
+                      if team.name.startswith("Paris Saint-Germain")}
+        for line in compare(snapshot, (date(year, 11, 1), date(year + 1, 1, 1)),
+                            winner_id, identities, histories):
+            print(line)
+
+
 def compare(snapshot, dates, champion, identities, histories):
     names = {team.id: team.name for match in snapshot.matches for team in (match.home, match.away)}
     mapped = map_clubs({team: re.sub(r" \([A-Z]{3}\)$", "", name) for team, name in names.items()},
@@ -34,15 +87,17 @@ def compare(snapshot, dates, champion, identities, histories):
             yield f"{snapshot.season} {snapshot.competition} {cutoff}: skipped (Elo {len(ratings)}/{len(names)})"
             continue
         args = snapshot.model_dump_json(), 0, datetime.combine(cutoff, time.min, BAKU), TRIALS, 173
-        baseline = forecast(*args, use_elo=False)
-        external = forecast(*args, tuple(sorted(ratings.items())))
-        if baseline["status"] != "ok" or external["status"] != "ok":
-            yield f"{snapshot.season} {snapshot.competition} {cutoff}: {baseline['status']} / {external['status']}"
+        variants = (forecast(*args, use_elo=False), forecast(*args),
+                    forecast(*args, tuple(sorted(ratings.items()))))
+        statuses = [result["status"] for result in variants]
+        if any(status != "ok" for status in statuses):
+            yield f"{snapshot.season} {snapshot.competition} {cutoff}: {' / '.join(statuses)}"
             continue
         probabilities = [next(row["champion"] for row in result["teams"] if row["team"].id == champion)
-                         for result in (baseline, external)]
+                         for result in variants]
         yield (f"{snapshot.season} {snapshot.competition} {cutoff}: {names[champion]} "
-               f"{probabilities[0]:.2%} -> {probabilities[1]:.2%} (Elo {len(ratings)}/{len(names)})")
+               f"no Elo {probabilities[0]:.2%}, local {probabilities[1]:.2%}, "
+               f"Sport Eden {probabilities[2]:.2%} (Elo {len(ratings)}/{len(names)})")
 
 
 async def run():
@@ -77,20 +132,7 @@ async def run():
                 for line in compare(snapshot, (date(year, 11, 1), date(year + 1, 2, 1)),
                                     champion[0], identities, histories):
                     print(line)
-        snapshot = await OpenFootball(archive).fetch(Competition("CL", "uefa.cl"), 2024)
-        raw = await archive.get("https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/uefa.cl.json")
-        stages = [row["round"] for row in raw["matches"] if row.get("date")]
-        league = [match.model_copy(update={"stage": "LEAGUE_STAGE"}) for match, stage
-                  in zip(snapshot.matches, stages, strict=True) if stage.startswith("League,")]
-        assert len(league) == 144
-        # The archive lacks the final score. UEFA records Paris 5–0 Inter.
-        winner, = {team for match in league for team in (match.home.name, match.away.name)
-                   if team.startswith("Paris Saint-Germain")}
-        winner_id = next(team.id for match in league for team in (match.home, match.away) if team.name == winner)
-        snapshot = snapshot.model_copy(update={"matches": league})
-        for line in compare(snapshot, (date(2024, 11, 1), date(2025, 1, 1)),
-                            winner_id, identities, histories):
-            print(line)
+        await compare_champions_league(client, archive, identities, histories)
 
 
 if __name__ == "__main__":

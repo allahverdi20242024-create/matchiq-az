@@ -1,5 +1,8 @@
 # Layihənin vəziyyəti
 
+- 100 000 sınaqlı çempionluq müqayisəsi Elo-suz, MatchIQ Elo və Sport Eden Elo variantlarını eyni tarixlərdə ölçür. Sport Eden Elo-suz variantı daxili liqalarda 12 kəsikdən 10-da, MatchIQ Elo-nu 11-də üstələdi. Çempionlar Liqasında 2024/25 və 2025/26 üzrə dörd kəsikdə nəticə qarışıqdır. 1 yanvar kəsiklərində PSG-nin üç variant üzrə ehtimalları müvafiq olaraq 0,43% / 0,28% / 0,35% və 9,36% / 9,46% / 10,84% oldu. Xarici reytinqlər 2024/25-də 32/36, 2025/26-da 28/36 klubu əhatə etdi. Modelin çəkilərinə dəyişiklik edilməyib.
+- Çempionlar Liqasının mövsüm cədvəlində bütün simulyasiyalar üzrə finala çıxmaq ehtimalı ayrıca hesablanır.
+
 - Çempionluq sınağı (`python -m research.title_backtest`, `backend` qovluğunda). Hər tarixdə 10 000 eyni toxumlu simulyasiya, əvvəlki nəticələr və tarixdən əvvəlki Sport Eden Elo. Uğurla müqayisə edilən 12 daxili liqa kəsiyinin 11-də Elo yekun liderin ehtimalını artırdı. 2024/25 Çempionlar Liqasında PSG ehtimalı 1 noyabrda 0,18%-dən 0,16%-ə, 1 yanvarda 0,40%-dən 0,34%-ə endi (32/36 xarici reytinq). Tamamlanmamış nəticə arxivləri və kifayət qədər uyğun Elo olmayan kəsiklər ötürüldü.
 
 - Canlı Monte Karlo və cari mövsüm proqnozları uyğun klub cütləri üçün tarixli Sport Eden Elo ay sonu reytinqlərindən istifadə edir. Mənbə və lisenziya səhifələrdə göstərilir. Reytinq çatışmadıqda MatchIQ Elo tətbiq olunur. Tarixi qiymətləndirmə və arxiv modelinin versiyası ayrıca qalır.
