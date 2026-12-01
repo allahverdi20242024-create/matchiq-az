@@ -92,8 +92,7 @@ function Bracket({ forecast, en }: { forecast: Forecast; en: boolean }) {
   return <section className={styles.bracket} aria-labelledby="bracket-title">
     <h2 id="bracket-title">{en ? "Champions League bracket" : "Çempionlar Liqasının turnir ağacı"}</h2>
     <p>{en ? "Simulated aggregate scores" : "Simulyasiya üzrə ümumi hesab"}</p>
-    <p className={styles.scrollHint} id="bracket-scroll-hint">{en ? "Swipe to see the remaining rounds." : "Digər mərhələlər üçün yana sürüşdür."}</p>
-    <div className={styles.scroll} tabIndex={0} role="region" aria-describedby="bracket-scroll-hint" aria-label={en ? "Knockout bracket" : "Pley-off ağacı"}>
+    <div className={styles.bracketFit}>
       <div className={styles.tree}>
         <div className={styles.side}>{[0, 1, 2].map(round => stage(round))}</div>
         <div className={styles.final}>
