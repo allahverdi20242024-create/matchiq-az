@@ -52,7 +52,7 @@ const cachedLatestForecast = unstable_cache(async (code: string, season: number)
     throw new ForecastUnavailable(result);
   }
   return result;
-}, ["season-forecast-latest-v1"], { revalidate: 60 });
+}, ["season-forecast-latest-v2"], { revalidate: 60 });
 
 async function getForecast(code: string, trials?: number) {
   if (trials !== undefined) return loadForecast(code, trials);
