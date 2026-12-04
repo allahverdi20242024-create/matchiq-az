@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Clock3 } from "lucide-react";
+import { Clock3, Snowflake } from "lucide-react";
 import { CrestCredits } from "@/components/club-crest";
 import { Navigation } from "@/components/navigation";
 import { LanguageContext } from "@/components/preferences-context";
 import { getPreferences } from "@/lib/preferences";
 import { PreferenceControls } from "@/components/preference-controls";
+import { bakuDate } from "@/lib/demo";
+import { dateKey } from "@/lib/fixture-date";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,6 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { locale, theme, t } = await getPreferences();
+  const today = dateKey(bakuDate(new Date()));
+  const festive = today >= "2026-12-05" && today <= "2027-01-15";
   // Browser hosts can add root attributes before React hydrates.
   return <html lang={locale} data-theme={theme} suppressHydrationWarning><body>
     <LanguageContext value={locale}>
@@ -24,8 +28,14 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
       <div className="shell">
         <Navigation />
         <div className="workspace">
-          <header className="topbar">
-            <span className="timezone"><Clock3 size={15} aria-hidden="true" /> {t.bakuTime}</span>
+          <header className="topbar" data-season={festive ? "new-year" : undefined}>
+            <div className="topbar-context">
+              <span className="timezone"><Clock3 size={15} aria-hidden="true" /> {t.bakuTime}</span>
+              {festive && <span className="new-year-greeting">
+                <Snowflake size={16} aria-hidden="true" />
+                {locale === "en" ? "Happy New Year!" : "Yeni iliniz mübarək!"}
+              </span>}
+            </div>
             <PreferenceControls locale={locale} theme={theme} />
           </header>
           <main id="main" className="content">{children}</main>

@@ -6,6 +6,8 @@
   color-scheme: dark;
   --match-sheet-numerals: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --match-sheet-radius: 4px;
+  --new-year-gold: #f5d78e;
+  --new-year-gold-ink: #775200;
   --match-bracket-bg: #0a1732;
   --match-bracket-panel: #122342;
   --match-bracket-ink: #f1f6ff;
@@ -62,6 +64,14 @@ button { cursor: pointer; }
 .workspace { min-width: 0; display: flex; flex-direction: column; }
 .topbar { padding: 13px clamp(20px, 4vw, 56px); min-height: 65px; border-bottom: 1px solid var(--line); background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .9rem; font-weight: 650; }
 .topbar-controls, .timezone, .date-tag { display: flex; align-items: center; gap: 9px; }
+.topbar-context { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.topbar[data-season="new-year"] {
+  border-block-start: 2px solid var(--new-year-gold);
+  background: linear-gradient(105deg, var(--accent-bg), var(--bg) 72%);
+}
+.new-year-greeting { display: inline-flex; align-items: center; gap: 6px; color: var(--new-year-gold); font-weight: 700; }
+.new-year-greeting svg { flex: none; }
+:root[data-theme="light"] .new-year-greeting { color: var(--new-year-gold-ink); }
 .timezone { color: var(--muted); font-size: .8rem; margin-right: 8px; }
 .content { width: 100%; max-width: 1440px; margin: 0 auto; padding: 27px clamp(20px, 4vw, 56px) 38px; flex: 1; }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
