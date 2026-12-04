@@ -29,6 +29,9 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
         <Navigation />
         <div className="workspace">
           <header className="topbar" data-season={festive ? "new-year" : undefined}>
+            {festive && <div className="new-year-snow" aria-hidden="true">
+              {[10, 12, 8, 15, 9, 12].map((size, index) => <Snowflake key={index} size={size} />)}
+            </div>}
             <div className="topbar-context">
               <span className="timezone"><Clock3 size={15} aria-hidden="true" /> {t.bakuTime}</span>
               {festive && <span className="new-year-greeting">

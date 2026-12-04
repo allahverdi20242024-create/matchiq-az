@@ -66,8 +66,29 @@ button { cursor: pointer; }
 .topbar-controls, .timezone, .date-tag { display: flex; align-items: center; gap: 9px; }
 .topbar-context { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .topbar[data-season="new-year"] {
+  position: relative;
+  isolation: isolate;
   border-block-start: 2px solid var(--new-year-gold);
   background: linear-gradient(105deg, var(--accent-bg), var(--bg) 72%);
+}
+.new-year-snow { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none; color: var(--ink); }
+.new-year-snow svg {
+  position: absolute;
+  left: var(--flake-x);
+  top: var(--flake-y);
+  opacity: .24;
+  animation: new-year-flurry 3.4s ease-out both;
+  animation-delay: var(--flake-delay, 0s);
+}
+.new-year-snow svg:nth-child(1) { --flake-x: 4%; --flake-y: 64%; }
+.new-year-snow svg:nth-child(2) { --flake-x: 25%; --flake-y: 18%; --flake-delay: .25s; }
+.new-year-snow svg:nth-child(3) { --flake-x: 39%; --flake-y: 69%; --flake-delay: .1s; }
+.new-year-snow svg:nth-child(4) { --flake-x: 55%; --flake-y: 23%; --flake-delay: .45s; }
+.new-year-snow svg:nth-child(5) { --flake-x: 69%; --flake-y: 58%; --flake-delay: .3s; }
+.new-year-snow svg:nth-child(6) { --flake-x: 94%; --flake-y: 21%; --flake-delay: .6s; }
+@keyframes new-year-flurry {
+  from { transform: translate(-8px, -28px) rotate(-35deg); opacity: 0; }
+  to { transform: translate(0, 0) rotate(10deg); opacity: .24; }
 }
 .new-year-greeting { display: inline-flex; align-items: center; gap: 6px; color: var(--new-year-gold); font-weight: 700; }
 .new-year-greeting svg { flex: none; }
