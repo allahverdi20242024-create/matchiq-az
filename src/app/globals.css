@@ -71,25 +71,6 @@ button { cursor: pointer; }
   border-block-start: 2px solid var(--new-year-gold);
   background: linear-gradient(105deg, var(--accent-bg), var(--bg) 72%);
 }
-.new-year-snow { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none; color: var(--ink); }
-.new-year-snow svg {
-  position: absolute;
-  left: var(--flake-x);
-  top: var(--flake-y);
-  opacity: .24;
-  animation: new-year-flurry 3.4s ease-out both;
-  animation-delay: var(--flake-delay, 0s);
-}
-.new-year-snow svg:nth-child(1) { --flake-x: 4%; --flake-y: 64%; }
-.new-year-snow svg:nth-child(2) { --flake-x: 25%; --flake-y: 18%; --flake-delay: .25s; }
-.new-year-snow svg:nth-child(3) { --flake-x: 39%; --flake-y: 69%; --flake-delay: .1s; }
-.new-year-snow svg:nth-child(4) { --flake-x: 55%; --flake-y: 23%; --flake-delay: .45s; }
-.new-year-snow svg:nth-child(5) { --flake-x: 69%; --flake-y: 58%; --flake-delay: .3s; }
-.new-year-snow svg:nth-child(6) { --flake-x: 94%; --flake-y: 21%; --flake-delay: .6s; }
-@keyframes new-year-flurry {
-  from { transform: translate(-8px, -28px) rotate(-35deg); opacity: 0; }
-  to { transform: translate(0, 0) rotate(10deg); opacity: .24; }
-}
 .new-year-greeting { display: inline-flex; align-items: center; gap: 6px; color: var(--new-year-gold); font-weight: 700; }
 .new-year-greeting svg { flex: none; }
 :root[data-theme="light"] .new-year-greeting { color: var(--new-year-gold-ink); }
@@ -432,4 +413,100 @@ footer span { padding: 0 5px; color: var(--green); }
   .league-table :is(td, th):first-child { max-width: 10rem; }
   .match-header .fixture-teams > div > a { font-size: .83rem; }
   .match-header .calendar-kickoff time { font-size: .78rem; }
+}
+
+/* Site-wide seasonal treatment, enabled by the Baku-date gate in the root layout. */
+html[data-season="new-year"] body {
+  background:
+    radial-gradient(ellipse at 0% 0%, #0b523531, transparent 34rem),
+    radial-gradient(ellipse at 100% 12%, #8c26351c, transparent 32rem),
+    var(--bg);
+}
+html[data-season="new-year"] .sidebar {
+  background: linear-gradient(165deg, #123126 0%, var(--side) 240px);
+}
+html[data-season="new-year"] .topbar {
+  background: linear-gradient(100deg, #15382d, #14251f 56%, #2b1a22);
+  border-bottom-color: #4d4938;
+}
+html[data-season="new-year"] .nav-link[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--new-year-gold) 32%, var(--accent-border));
+  box-shadow: inset 2px 0 0 var(--new-year-gold);
+}
+html[data-season="new-year"] .feature,
+html[data-season="new-year"] .schedule,
+html[data-season="new-year"] .quickLink,
+html[data-season="new-year"] .detail,
+html[data-season="new-year"] .detail-hero {
+  box-shadow: 0 12px 34px #020a0829;
+}
+html[data-season="new-year"] .feature {
+  border-color: color-mix(in srgb, var(--new-year-gold) 34%, var(--line));
+  border-top-color: var(--new-year-gold);
+}
+.new-year-decor {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.new-year-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45px;
+}
+.new-year-lights::before {
+  position: absolute;
+  inset: -18px -2% auto;
+  height: 40px;
+  border-top: 1px solid #889b71a8;
+  border-radius: 50%;
+  content: "";
+}
+.new-year-bulb {
+  position: absolute;
+  top: 10px;
+  width: 9px;
+  height: 13px;
+  border: 1px solid #ffffff2e;
+  border-radius: 48% 48% 45% 45%;
+  animation: new-year-twinkle 2.2s ease-in-out infinite alternate;
+}
+.new-year-bulb::before {
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #819079;
+  content: "";
+}
+.new-year-bulb[data-tone="red"] { background: #f05a64; box-shadow: 0 0 12px 2px #f05a6480; }
+.new-year-bulb[data-tone="green"] { background: #50e0a2; box-shadow: 0 0 12px 2px #50e0a280; }
+.new-year-bulb[data-tone="gold"] { background: #f5d78e; box-shadow: 0 0 13px 3px #f5d78e80; }
+.new-year-bulb:nth-child(even) { top: 17px; width: 8px; height: 11px; }
+.new-year-snowfall { position: absolute; inset: 0; overflow: clip; }
+.new-year-flake {
+  position: absolute;
+  top: -12vh;
+  color: #f7fbffe0;
+  line-height: 1;
+  opacity: .55;
+  text-shadow: 0 0 8px #ffffff90;
+  animation: new-year-fall linear infinite;
+  will-change: transform;
+}
+@keyframes new-year-twinkle {
+  from { filter: brightness(.76); }
+  to { filter: brightness(1.28); }
+}
+@keyframes new-year-fall {
+  from { transform: translate3d(-7px, -3vh, 0) rotate(0deg); }
+  to { transform: translate3d(26px, 112vh, 0) rotate(320deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-flake { display: none; }
+  .new-year-bulb { animation: none; }
 }

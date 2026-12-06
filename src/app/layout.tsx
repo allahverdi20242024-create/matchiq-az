@@ -21,17 +21,27 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
   const { locale, theme, t } = await getPreferences();
   const today = dateKey(bakuDate(new Date()));
   const festive = today >= "2026-12-05" && today <= "2027-01-15";
+  const lights = Array.from({ length: 24 }, (_, index) => index);
+  const flakes = Array.from({ length: 18 }, (_, index) => index);
   // Browser hosts can add root attributes before React hydrates.
-  return <html lang={locale} data-theme={theme} suppressHydrationWarning><body>
+  return <html lang={locale} data-theme={theme} data-season={festive ? "new-year" : undefined} suppressHydrationWarning><body>
+    {festive && <div className="new-year-decor" aria-hidden="true">
+      <div className="new-year-lights">
+        {lights.map((index) => <span className="new-year-bulb" key={index}
+          data-tone={index % 3 === 0 ? "red" : index % 3 === 1 ? "green" : "gold"}
+          style={{ left: `${2 + index * 4.2}%`, animationDelay: `${(index % 6) * .19}s` }} />)}
+      </div>
+      <div className="new-year-snowfall">
+        {flakes.map((index) => <span className="new-year-flake" key={index}
+          style={{ left: `${(index * 37 + 7) % 100}%`, fontSize: `${7 + (index % 3) * 4}px`, animationDelay: `${-index * 1.7}s`, animationDuration: `${12 + (index % 5) * 2.4}s` }}>❄</span>)}
+      </div>
+    </div>}
     <LanguageContext value={locale}>
       <a className="skip" href="#main">{t.skipToMainContent}</a>
       <div className="shell">
         <Navigation />
         <div className="workspace">
           <header className="topbar" data-season={festive ? "new-year" : undefined}>
-            {festive && <div className="new-year-snow" aria-hidden="true">
-              {[10, 12, 8, 15, 9, 12].map((size, index) => <Snowflake key={index} size={size} />)}
-            </div>}
             <div className="topbar-context">
               <span className="timezone"><Clock3 size={15} aria-hidden="true" /> {t.bakuTime}</span>
               {festive && <span className="new-year-greeting">
