@@ -498,6 +498,11 @@ html[data-season="new-year"] .feature {
   animation: new-year-fall linear infinite;
   will-change: transform;
 }
+html[data-season="new-year"] .shell { padding-top: 38px; }
+html[data-season="new-year"] .sidebar {
+  top: 38px;
+  height: calc(100dvh - 38px);
+}
 @keyframes new-year-twinkle {
   from { filter: brightness(.76); }
   to { filter: brightness(1.28); }
@@ -509,4 +514,7 @@ html[data-season="new-year"] .feature {
 @media (prefers-reduced-motion: reduce) {
   .new-year-flake { display: none; }
   .new-year-bulb { animation: none; }
+}
+@media (max-width: 760px) {
+  html[data-season="new-year"] .sidebar { top: 0; height: auto; }
 }
