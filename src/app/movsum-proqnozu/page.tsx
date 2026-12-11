@@ -173,7 +173,7 @@ export default async function SeasonForecast({ searchParams }: { searchParams: P
           {data.schedule_sources?.map((url, index) => <li key={url}><a href={url}>LALIGA{(data.schedule_sources?.length ?? 0) > 1 ? " " + (index + 1) : ""}</a></li>)}
         </ul>
       </section>
-    </> : data?.status === "syncing" || (!forecast && validTrials === undefined) ?
+    </> : data?.status === "syncing" || !forecast ?
       <LiveRefresh key={code + ":" + validTrials}
         label={en ? "Preparing forecast…" : "Proqnoz hazırlanır…"}
         timeoutLabel={en ? "The forecast is still unavailable. Refresh the page to try again." : "Proqnoz hələ əlçatan deyil. Yenidən yoxlamaq üçün səhifəni yenilə."} />
